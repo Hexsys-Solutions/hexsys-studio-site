@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosher-Man: beta testers wanted</title>
+<meta name="description" content="Sign up to test the unfinished beta of Kosher-Man, a satirical maze-chase comedy set in Israel.">
+<meta name="robots" content="noindex">
+<!--
+  The Kosher-Man beta sign-up page. One file, no build step: host it anywhere (it is also served by the stats Worker).
+  Before putting it online, set the two values in the script at the bottom:
+    SIGNUP_URL  where the form is sent (the stats Worker's /signup)
+    CONTACT     the e-mail address people write to for questions and deletion
+  All the words are in the TEXT table at the bottom, English and Hebrew side by side.
+-->
+<style>
+  :root { --navy: #14213d; --navy-2: #1d2f57; --gold: #ffcf4a; --gold-ink: #7a5200; --cream: #f6efe0; --paper: #fffaf0;
+    --ink: #2a1d10; --ink-2: #5d4a36; --line: #d9c9a8; --bad: #b3261e; --good: #1f6f33; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+  header { background: var(--navy); color: var(--cream); padding: 28px 20px 34px; text-align: center; border-bottom: 6px solid var(--gold); }
+  header h1 { margin: 6px 0 4px; font-size: clamp(30px, 6vw, 46px); color: var(--gold); letter-spacing: .5px; }
+  header p { margin: 0 auto; max-width: 620px; color: #e9e0cc; }
+  .langs { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .langs button { background: transparent; color: var(--cream); border: 2px solid #5b6a8c; border-radius: 999px; padding: 6px 16px;
+    font: inherit; font-size: 15px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
+  .beta-tag { display: inline-block; margin-top: 14px; background: var(--gold); color: var(--navy); font-weight: 700; padding: 4px 14px;
+    border-radius: 6px; }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 18px 60px; }
+  section { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
+  h2 { margin: 0 0 10px; font-size: 24px; color: var(--navy); }
+  ul { margin: 8px 0; padding-inline-start: 22px; }
+  li { margin: 4px 0; }
+  .field { margin: 18px 0; }
+  label, legend { font-weight: 600; color: var(--navy); }
+  legend { padding: 0; margin-bottom: 6px; }
+  fieldset { border: 0; padding: 0; margin: 18px 0; min-width: 0; }
+  .hint { display: block; font-weight: 400; color: var(--ink-2); font-size: 15px; }
+  .opt { font-weight: 400; color: var(--ink-2); }
+  input[type=text], input[type=email], select, textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit;
+    color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 9px; }
+  textarea { min-height: 96px; resize: vertical; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .choices label, .check { display: flex; align-items: flex-start; gap: 9px; font-weight: 400; color: var(--ink); cursor: pointer; }
+  .choices label { background: #fff; border: 2px solid var(--line); border-radius: 9px; padding: 8px 14px; }
+  .choices label:has(input:checked) { border-color: var(--navy); background: #eef2fb; }
+  input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--navy); flex: none; }
+  :focus-visible { outline: 3px solid #2f6fe0; outline-offset: 2px; }
+  .err { color: var(--bad); font-weight: 600; font-size: 15px; margin-top: 5px; }
+  [aria-invalid="true"] { border-color: var(--bad) !important; }
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* (no far-left offset: in Hebrew that made the page scroll sideways) */
+  button.send { display: block; width: 100%; margin-top: 10px; background: var(--gold); color: var(--navy); border: 0; border-bottom: 4px solid #c99a1d;
+    border-radius: 12px; padding: 14px; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
+  button.send[disabled] { opacity: .6; cursor: wait; }
+  .status { margin-top: 12px; font-weight: 600; }
+  .status.bad { color: var(--bad); }
+  .thanks { border-color: var(--good); background: #f0f8ef; }
+  .thanks h2 { color: var(--good); }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: 600; color: var(--navy); cursor: pointer; }
+  footer { text-align: center; color: var(--ink-2); font-size: 14px; padding: 0 18px 40px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="langs" role="group" aria-label="Language / שפה">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="he" aria-pressed="false">עברית</button>
+  </div>
+  <h1>Kosher-Man</h1>
+  <p data-t="tagline"></p>
+  <span class="beta-tag" data-t="beta_tag"></span>
+</header>
+<main>
+  <section aria-labelledby="h-about">
+    <h2 id="h-about" data-t="about_h"></h2>
+    <p data-t="about_1"></p>
+    <p data-t="about_2"></p>
+    <p data-t="about_3"></p>
+  </section>
+
+  <section aria-labelledby="h-want">
+    <h2 id="h-want" data-t="want_h"></h2>
+    <p data-t="want_intro"></p>
+    <ul>
+      <li data-t="want_1"></li><li data-t="want_2"></li><li data-t="want_3"></li><li data-t="want_4"></li><li data-t="want_5"></li>
+    </ul>
+  </section>
+
+  <section id="thanks" class="thanks" hidden tabindex="-1" aria-live="polite">
+    <h2 data-t="thanks_h"></h2>
+    <p data-t="thanks_1"></p>
+    <p data-t="thanks_2"></p>
+  </section>
+
+  <section id="form-box" aria-labelledby="h-form">
+    <h2 id="h-form" data-t="form_h"></h2>
+    <p data-t="form_intro"></p>
+    <form id="f" novalidate>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="field"><label for="name" data-t="name"></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+
+      <div class="field"><label for="email"><span data-t="email"></span> <span class="hint" data-t="email_hint"></span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required dir="ltr"></div>
+
+      <div class="field"><label for="age" data-t="age"></label>
+        <select id="age" name="age" required>
+          <option value="" data-t="choose"></option>
+          <option>13-17</option><option>18-24</option><option>25-34</option><option>35-50</option><option>50+</option>
+        </select></div>
+
+      <div class="field" id="guardian-box" hidden>
+        <label class="check"><input type="checkbox" id="guardian" name="guardian"><span data-t="guardian"></span></label></div>
+
+      <div class="field"><label for="country" data-t="country"></label>
+        <input id="country" name="country" type="text" autocomplete="country-name" maxlength="60"></div>
+
+      <fieldset id="fs-langs"><legend data-t="langs"></legend>
+        <div class="choices">
+          <label><input type="checkbox" name="langs" value="en"><span>English</span></label>
+          <label><input type="checkbox" name="langs" value="he"><span>עברית</span></label>
+          <label><input type="checkbox" name="langs" value="yi"><span data-t="yiddish"></span></label>
+        </div></fieldset>
+
+      <fieldset id="fs-platforms"><legend data-t="platforms"></legend>
+        <div class="choices">
+          <label><input type="checkbox" name="platforms" value="windows"><span>Windows</span></label>
+          <label><input type="checkbox" name="platforms" value="iphone"><span>iPhone</span></label>
+          <label><input type="checkbox" name="platforms" value="ipad"><span>iPad</span></label>
+        </div></fieldset>
+
+      <fieldset id="input-box" hidden><legend data-t="input"></legend>
+        <div class="choices">
+          <label><input type="radio" name="input" value="controller"><span data-t="in_controller"></span></label>
+          <label><input type="radio" name="input" value="keyboard"><span data-t="in_keyboard"></span></label>
+          <label><input type="radio" name="input" value="both"><span data-t="in_both"></span></label>
+        </div></fieldset>
+
+      <fieldset><legend data-t="kashrut"></legend>
+        <div class="choices">
+          <label><input type="radio" name="kashrut" value="none"><span data-t="k_none"></span></label>
+          <label><input type="radio" name="kashrut" value="little"><span data-t="k_little"></span></label>
+          <label><input type="radio" name="kashrut" value="well"><span data-t="k_well"></span></label>
+        </div></fieldset>
+
+      <fieldset><legend><span data-t="jewish"></span> <span class="opt" data-t="optional"></span></legend>
+        <div class="choices">
+          <label><input type="radio" name="jewish" value="yes"><span data-t="yes"></span></label>
+          <label><input type="radio" name="jewish" value="no"><span data-t="no"></span></label>
+          <label><input type="radio" name="jewish" value="skip"><span data-t="skip"></span></label>
+        </div></fieldset>
+
+      <fieldset><legend data-t="arcade"></legend>
+        <div class="choices">
+          <label><input type="radio" name="arcade" value="yes"><span data-t="yes"></span></label>
+          <label><input type="radio" name="arcade" value="somewhat"><span data-t="somewhat"></span></label>
+          <label><input type="radio" name="arcade" value="no"><span data-t="no"></span></label>
+        </div></fieldset>
+
+      <div class="field"><label for="note"><span data-t="note"></span> <span class="opt" data-t="optional"></span></label>
+        <textarea id="note" name="note" maxlength="1000"></textarea></div>
+
+      <div class="field" id="consent-box">
+        <label class="check"><input type="checkbox" id="consent" name="consent" required><span data-t="consent"></span></label></div>
+
+      <button class="send" type="submit" data-t="send"></button>
+      <div class="status" id="status" role="alert"></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq" data-t="faq_h"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  </section>
+
+  <section aria-labelledby="h-priv">
+    <h2 id="h-priv" data-t="priv_h"></h2>
+    <p data-t="priv_1"></p>
+    <p data-t="priv_2"></p>
+    <p><span data-t="priv_3"></span> <a id="contact" dir="ltr"></a></p>
+  </section>
+</main>
+<footer data-t="footer"></footer>
+
+<script>
+// ---- set these two before putting the page online ----
+const SIGNUP_URL = "https://kosher-man-stats.eladz.workers.dev/signup";          // on another site: the stats Worker's full address + /signup
+const CONTACT = "info@hexsys-solutions.com";                  // e.g. an address at your own domain; shown in the privacy note
+
+const TEXT = {
+  tagline: ["A satirical maze-chase comedy set in Israel, where the rules of kashrut are the rules of the game.",
+            "קומדיית מבוכים סאטירית בישראל, שבה כללי הכשרות הם כללי המשחק."],
+  beta_tag: ["Beta testers wanted", "מחפשים בודקי בטא"],
+  about_h: ["What is this?", "מה זה?"],
+  about_1: ["Mr. Chomp wants to marry Rivka. Her father, the Rabbi, has one condition: prove you can keep kosher. So he sends him across the whole country: Jerusalem, Tel Aviv, the Dead Sea, Masada, Tzfat, the Galilee, Netanya, Mount Hermon, Eilat, Haifa, the Negev and Bnei Brak.",
+            "מר ביס רוצה להתחתן עם רבקה. לאבא שלה, הרב, יש תנאי אחד: תוכיח שאתה יודע לשמור כשרות. אז הוא שולח אותו לכל הארץ: ירושלים, תל אביב, ים המלח, מצדה, צפת, הכינרת, נתניה, החרמון, אילת, חיפה, הנגב ובני ברק."],
+  about_2: ["It is satire, made with love: fully voiced, hand-painted, and playable in English, Hebrew and a joke Yiddish option. You don't need to know anything about kashrut. The game teaches it as you play, usually right after you get it wrong.",
+            "זאת סאטירה, מאהבה: מדובבת כולה, מצוירת ביד, ואפשר לשחק באנגלית, בעברית ובאופציית יידיש שהיא בדיחה. לא צריך לדעת שום דבר על כשרות. המשחק מלמד תוך כדי, בדרך כלל מיד אחרי שטעיתם."],
+  about_3: ["This is an unfinished beta. Things will break, some jokes will miss, and a pig may walk through a wall. That is exactly why we need you: 50 testers, about 30 to 60 minutes of play each, on Windows or on iPhone and iPad.",
+            "זאת גרסת בטא לא גמורה. דברים יישברו, חלק מהבדיחות לא יעבדו, ואולי חזיר יעבור דרך קיר. בדיוק בשביל זה צריך אתכם: 50 בודקים, בערך 30 עד 60 דקות משחק לכל אחד, ב-Windows או באייפון ובאייפד."],
+  want_h: ["What we want from you", "מה אנחנו רוצים מכם"],
+  want_intro: ["Play it, then tell us the truth. In particular:", "שחקו, ואז תגידו לנו את האמת. במיוחד:"],
+  want_1: ["Where you got stuck.", "איפה נתקעתם."],
+  want_2: ["Which rules were unclear.", "אילו כללים לא היו ברורים."],
+  want_3: ["Anything that felt unfair.", "כל דבר שהרגיש לא הוגן."],
+  want_4: ["Bugs and text mistakes.", "באגים וטעויות בטקסט."],
+  want_5: ["Whether you wanted to keep playing. (\"No\" is a useful answer.)", "האם רציתם להמשיך לשחק. (גם \"לא\" היא תשובה מועילה.)"],
+  form_h: ["Sign up", "הרשמה"],
+  form_intro: ["We pick testers from the sign-ups to get a good mix of people, so signing up does not guarantee a spot. If you are chosen, you get a TestFlight invite (iPhone and iPad) or a download link (Windows), and a short feedback form.",
+               "אנחנו בוחרים בודקים מתוך הנרשמים כדי לקבל תמהיל טוב של אנשים, כך שהרשמה לא מבטיחה מקום. מי שייבחר יקבל הזמנת TestFlight (אייפון ואייפד) או קישור להורדה (Windows), וטופס משוב קצר."],
+  name: ["Name", "שם"],
+  email: ["Email", "אימייל"],
+  email_hint: ["For iPhone or iPad, use your Apple ID email: TestFlight invites go there.", "לאייפון או אייפד, כתבו את האימייל של ה-Apple ID: לשם נשלחת ההזמנה ל-TestFlight."],
+  age: ["Age range", "טווח גילים"],
+  choose: ["Choose…", "בחרו…"],
+  guardian: ["I am 13 to 17, and a parent or guardian agrees that I sign up and take part.", "אני בן/בת 13 עד 17, והורה או אפוטרופוס מסכים שאירשם ואשתתף."],
+  country: ["Country", "מדינה"],
+  langs: ["Languages you'd play in (choose all that fit)", "באילו שפות תשחקו (אפשר יותר מאחת)"],
+  yiddish: ["Yiddish (the joke one)", "יידיש (הבדיחה)"],
+  platforms: ["What you'd play on (choose all that fit)", "על מה תשחקו (אפשר יותר מאחד)"],
+  input: ["On Windows, you'd play with", "ב-Windows תשחקו עם"],
+  in_controller: ["A controller", "שלט"],
+  in_keyboard: ["The keyboard", "מקלדת"],
+  in_both: ["Both", "שניהם"],
+  kashrut: ["Do you know the rules of kashrut?", "אתם מכירים את כללי הכשרות?"],
+  k_none: ["Not at all", "בכלל לא"],
+  k_little: ["A little", "קצת"],
+  k_well: ["Well", "היטב"],
+  jewish: ["Are you Jewish or Israeli?", "אתם יהודים או ישראלים?"],
+  optional: ["(optional)", "(לא חובה)"],
+  yes: ["Yes", "כן"],
+  no: ["No", "לא"],
+  skip: ["Prefer not to say", "מעדיפים לא לענות"],
+  somewhat: ["Somewhat", "בערך"],
+  arcade: ["Do you like classic arcade maze games?", "אתם אוהבים משחקי מבוכים קלאסיים?"],
+  note: ["Anything else we should know", "עוד משהו שכדאי שנדע"],
+  consent: ["I agree to be contacted by email about the Kosher-Man beta, and I understand it is unfinished.", "אני מסכים/ה שיפנו אליי באימייל בעניין הבטא של Kosher-Man, ומבין/ה שהיא לא גמורה."],
+  send: ["Sign me up", "תרשמו אותי"],
+  sending: ["Sending…", "שולח…"],
+  e_name: ["Please tell us your name.", "נא לכתוב שם."],
+  e_email: ["Please enter a working email address.", "נא לכתוב כתובת אימייל תקינה."],
+  e_age: ["Please choose an age range.", "נא לבחור טווח גילים."],
+  e_guardian: ["If you are 13 to 17, a parent or guardian has to agree first.", "בגיל 13 עד 17, הורה או אפוטרופוס צריך להסכים קודם."],
+  e_langs: ["Please choose at least one language.", "נא לבחור לפחות שפה אחת."],
+  e_platforms: ["Please choose at least one device.", "נא לבחור לפחות מכשיר אחד."],
+  e_consent: ["We need your agreement to contact you.", "אנחנו צריכים את הסכמתכם כדי לפנות אליכם."],
+  e_fix: ["Please check the marked fields.", "נא לבדוק את השדות המסומנים."],
+  e_server: ["That didn't go through. Please try again in a minute.", "זה לא עבר. נסו שוב בעוד דקה."],
+  thanks_h: ["Thank you! You're on the list.", "תודה! אתם ברשימה."],
+  thanks_1: ["We'll email the testers we choose, with a TestFlight invite or a download link and a feedback form.", "נשלח אימייל לבודקים שנבחר, עם הזמנת TestFlight או קישור להורדה, וטופס משוב."],
+  thanks_2: ["There are 50 spots, so not everyone will get one. If you don't hear from us, it isn't you, it's the arithmetic.", "יש 50 מקומות, כך שלא כולם יקבלו. אם לא שמעתם מאיתנו, זה לא אתם, זה החשבון."],
+  faq_h: ["Questions", "שאלות"],
+  q1: ["Is it free to test?", "הבדיקה בחינם?"],
+  a1: ["Yes. Testing costs nothing.", "כן. הבדיקה לא עולה כלום."],
+  q2: ["Do I need to know about kashrut?", "צריך לדעת משהו על כשרות?"],
+  a2: ["No. The game teaches the rules as you play, and we especially want testers who start from zero.", "לא. המשחק מלמד את הכללים תוך כדי משחק, ואנחנו רוצים במיוחד בודקים שמתחילים מאפס."],
+  q3: ["What can I play on?", "על מה אפשר לשחק?"],
+  a3: ["Windows, and iPhone or iPad (through Apple's TestFlight app). More may come later.", "Windows, ואייפון או אייפד (דרך אפליקציית TestFlight של אפל). אולי יתווספו עוד בהמשך."],
+  q4: ["When will I hear back?", "מתי אשמע מכם?"],
+  a4: ["We email the people we choose once the testing group is put together. We can't promise a date, and we can't promise everyone a spot.", "נשלח אימייל למי שנבחר כשקבוצת הבודקים תורכב. אי אפשר להבטיח תאריך, ואי אפשר להבטיח מקום לכולם."],
+  priv_h: ["Your details", "הפרטים שלכם"],
+  priv_1: ["We keep what you type in this form: your name, email, age range, country, and your answers. Nothing else is collected by this page: no tracking, no advertising.", "אנחנו שומרים את מה שכתבתם בטופס: שם, אימייל, טווח גילים, מדינה והתשובות. הדף לא אוסף שום דבר אחר: בלי מעקב ובלי פרסום."],
+  priv_2: ["It is used only to choose and contact beta testers. We don't sell it or pass it on, and we delete the sign-ups when the beta is over.", "המידע משמש רק לבחירת בודקי בטא וליצירת קשר איתם. אנחנו לא מוכרים אותו ולא מעבירים אותו הלאה, ונמחק את ההרשמות כשהבטא תסתיים."],
+  priv_3: ["To see or delete your details at any time, write to", "כדי לראות או למחוק את הפרטים שלכם בכל עת, כתבו אל"],
+  footer: ["Kosher-Man is an unfinished game in testing. No pigs were harmed.", "Kosher-Man הוא משחק לא גמור בשלב בדיקות. אף חזיר לא נפגע."],
+};
+
+let lang = "en";
+const t = (k) => TEXT[k][lang === "he" ? 1 : 0];
+const $ = (id) => document.getElementById(id);
+const form = $("f");
+const opened = Date.now();
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "he" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.title = l === "he" ? "Kosher-Man: מחפשים בודקי בטא" : "Kosher-Man: beta testers wanted";
+  document.querySelectorAll(".err").forEach((e) => e.remove());
+  $("status").textContent = "";
+}
+document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+const checked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+function conditional() {
+  $("guardian-box").hidden = $("age").value !== "13-17";
+  $("input-box").hidden = !checked("platforms").includes("windows");
+}
+form.addEventListener("change", conditional);
+
+function fail(box, input, key) {
+  const e = document.createElement("div");
+  e.className = "err";
+  e.id = "err-" + key;
+  e.textContent = t(key);
+  box.appendChild(e);
+  if (input) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", e.id); }
+  return input || box.querySelector("input");
+}
+
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  document.querySelectorAll(".err").forEach((e) => e.remove());
+  form.querySelectorAll("[aria-invalid]").forEach((i) => { i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby"); });
+  const status = $("status");
+  status.textContent = ""; status.className = "status";
+  const bad = [];
+  const name = $("name"), email = $("email"), age = $("age");
+  if (!name.value.trim()) bad.push(fail(name.parentElement, name, "e_name"));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push(fail(email.parentElement, email, "e_email"));
+  if (!age.value) bad.push(fail(age.parentElement, age, "e_age"));
+  if (age.value === "13-17" && !$("guardian").checked) bad.push(fail($("guardian-box"), $("guardian"), "e_guardian"));
+  if (!checked("langs").length) bad.push(fail($("fs-langs"), null, "e_langs"));
+  if (!checked("platforms").length) bad.push(fail($("fs-platforms"), null, "e_platforms"));
+  if (!$("consent").checked) bad.push(fail($("consent-box"), $("consent"), "e_consent"));
+  if (bad.length) { status.textContent = t("e_fix"); status.className = "status bad"; bad[0].focus(); return; }
+
+  const one = (n) => checked(n)[0] || "";
+  const body = { name: name.value, email: email.value, age: age.value, guardian: $("guardian").checked, country: $("country").value,
+    langs: checked("langs"), platforms: checked("platforms"), input: checked("platforms").includes("windows") ? one("input") : "",
+    kashrut: one("kashrut"), jewish: one("jewish"), arcade: one("arcade"), note: $("note").value, consent: true,
+    website: form.website.value, took: Math.round((Date.now() - opened) / 1000), page_lang: lang };
+  const btn = form.querySelector("button.send");
+  btn.disabled = true; btn.textContent = t("sending");
+  try {
+    const r = await fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(String(r.status));
+    $("form-box").hidden = true;
+    $("thanks").hidden = false;
+    $("thanks").focus();
+    $("thanks").scrollIntoView({ block: "start" });
+  } catch {
+    status.textContent = t("e_server"); status.className = "status bad";
+  } finally {
+    btn.disabled = false; btn.textContent = t("send");
+  }
+});
+
+const c = $("contact");
+if (CONTACT) { c.textContent = CONTACT; c.href = "mailto:" + CONTACT; } else { c.textContent = "[contact e-mail not set]"; }
+const asked = new URLSearchParams(location.search).get("lang");   // beta.html?lang=he opens in Hebrew
+setLang(asked === "he" || asked === "en" ? asked : (navigator.language || "en").toLowerCase().startsWith("he") ? "he" : "en");
+conditional();
+</script>
+</body>
+</html>
