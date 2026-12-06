@@ -164,13 +164,6 @@
           <label><input type="radio" name="kashrut" value="well"><span data-t="k_well"></span></label>
         </div></fieldset>
 
-      <fieldset><legend><span data-t="jewish"></span> <span class="opt" data-t="optional"></span></legend>
-        <div class="choices">
-          <label><input type="radio" name="jewish" value="yes"><span data-t="yes"></span></label>
-          <label><input type="radio" name="jewish" value="no"><span data-t="no"></span></label>
-          <label><input type="radio" name="jewish" value="skip"><span data-t="skip"></span></label>
-        </div></fieldset>
-
       <fieldset><legend data-t="arcade"></legend>
         <div class="choices">
           <label><input type="radio" name="arcade" value="yes"><span data-t="yes"></span></label>
@@ -254,7 +247,6 @@ const TEXT = {
   k_none: ["Not at all", "בכלל לא"],
   k_little: ["A little", "קצת"],
   k_well: ["Well", "היטב"],
-  jewish: ["Are you Jewish or Israeli?", "אתם יהודים או ישראלים?"],
   optional: ["(optional)", "(לא חובה)"],
   yes: ["Yes", "כן"],
   no: ["No", "לא"],
@@ -350,7 +342,7 @@ form.addEventListener("submit", async (ev) => {
   const one = (n) => checked(n)[0] || "";
   const body = { name: name.value, email: email.value, age: age.value, guardian: $("guardian").checked, country: $("country").value,
     langs: checked("langs"), platforms: checked("platforms"), input: onComputer() ? one("input") : "",
-    kashrut: one("kashrut"), jewish: one("jewish"), arcade: one("arcade"), note: $("note").value, consent: true,
+    kashrut: one("kashrut"), arcade: one("arcade"), note: $("note").value, consent: true,
     website: form.website.value, took: Math.round((Date.now() - opened) / 1000), page_lang: lang };
   const btn = form.querySelector("button.send");
   btn.disabled = true; btn.textContent = t("sending");
