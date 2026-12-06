@@ -6,6 +6,9 @@
 <title>Kosher-Man: beta testers wanted</title>
 <meta name="description" content="Sign up to test the unfinished beta of Kosher-Man, a satirical maze-chase comedy set in Israel.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="https://hexsysstudio.com/img/favicon.png">
+<meta property="og:title" content="Kosher-Man: beta testers wanted">
+<meta property="og:image" content="https://hexsysstudio.com/img/km_banner_title.jpg">
 <!--
   The Kosher-Man beta sign-up page. One file, no build step: host it anywhere (it is also served by the stats Worker).
   Before putting it online, set the two values in the script at the bottom:
@@ -62,6 +65,10 @@
   details:first-of-type { border-top: 0; }
   summary { font-weight: 600; color: var(--navy); cursor: pointer; }
   footer { text-align: center; color: var(--ink-2); font-size: 14px; padding: 0 18px 40px; }
+  header h1 img.banner { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 12px; border-radius: 14px; border: 3px solid var(--gold); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  @media (max-width: 480px) { .shots { grid-template-columns: 1fr; } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -71,7 +78,7 @@
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="he" aria-pressed="false">עברית</button>
   </div>
-  <h1>Kosher-Man</h1>
+  <h1><img class="banner" src="https://hexsysstudio.com/img/km_banner_title.jpg" width="1024" height="500" alt="Kosher-Man"></h1>
   <p data-t="tagline"></p>
   <span class="beta-tag" data-t="beta_tag"></span>
 </header>
@@ -81,6 +88,12 @@
     <p data-t="about_1"></p>
     <p data-t="about_2"></p>
     <p data-t="about_3"></p>
+    <div class="shots">
+      <img src="https://hexsysstudio.com/img/km_jer.jpg" width="1280" height="720" loading="lazy" data-alt="shot_1">
+      <img src="https://hexsysstudio.com/img/km_tlv.jpg" width="1280" height="720" loading="lazy" data-alt="shot_2">
+      <img src="https://hexsysstudio.com/img/km_slap.jpg" width="1280" height="720" loading="lazy" data-alt="shot_3">
+      <img src="https://hexsysstudio.com/img/km_story.jpg" width="1280" height="720" loading="lazy" data-alt="shot_4">
+    </div>
   </section>
 
   <section aria-labelledby="h-want">
@@ -133,6 +146,8 @@
           <label><input type="checkbox" name="platforms" value="windows"><span>Windows</span></label>
           <label><input type="checkbox" name="platforms" value="iphone"><span>iPhone</span></label>
           <label><input type="checkbox" name="platforms" value="ipad"><span>iPad</span></label>
+          <label><input type="checkbox" name="platforms" value="android"><span>Android</span></label>
+          <label><input type="checkbox" name="platforms" value="mac"><span>Mac</span></label>
         </div></fieldset>
 
       <fieldset id="input-box" hidden><legend data-t="input"></legend>
@@ -205,8 +220,12 @@ const TEXT = {
             "מר ביס רוצה להתחתן עם רבקה. לאבא שלה, הרב, יש תנאי אחד: תוכיח שאתה יודע לשמור כשרות. אז הוא שולח אותו לכל הארץ: ירושלים, תל אביב, ים המלח, מצדה, צפת, הכינרת, נתניה, החרמון, אילת, חיפה, הנגב ובני ברק."],
   about_2: ["It is satire, made with love: fully voiced, hand-painted, and playable in English, Hebrew and a joke Yiddish option. You don't need to know anything about kashrut. The game teaches it as you play, usually right after you get it wrong.",
             "זאת סאטירה, מאהבה: מדובבת כולה, מצוירת ביד, ואפשר לשחק באנגלית, בעברית ובאופציית יידיש שהיא בדיחה. לא צריך לדעת שום דבר על כשרות. המשחק מלמד תוך כדי, בדרך כלל מיד אחרי שטעיתם."],
-  about_3: ["This is an unfinished beta. Things will break, some jokes will miss, and a pig may walk through a wall. That is exactly why we need you: 50 testers, about 30 to 60 minutes of play each, on Windows or on iPhone and iPad.",
-            "זאת גרסת בטא לא גמורה. דברים יישברו, חלק מהבדיחות לא יעבדו, ואולי חזיר יעבור דרך קיר. בדיוק בשביל זה צריך אתכם: 50 בודקים, בערך 30 עד 60 דקות משחק לכל אחד, ב-Windows או באייפון ובאייפד."],
+  shot_1: ["The game: Jerusalem, leaving a note in the Western Wall", "המשחק: ירושלים, פתק בכותל"],
+  shot_2: ["The game: Tel Aviv, with electric scooters", "המשחק: תל אביב, עם קורקינטים חשמליים"],
+  shot_3: ["The game: ferries across the Sea of Galilee", "המשחק: מעבורות בכנרת"],
+  shot_4: ["The story, told in painted scenes", "הסיפור, מסופר בציורים"],
+  about_3: ["This is an unfinished beta. Things will break, some jokes will miss, and a pig may walk through a wall. That is exactly why we need you: 50 testers, about 30 to 60 minutes of play each, on Windows, Mac, iPhone, iPad or Android.",
+            "זאת גרסת בטא לא גמורה. דברים יישברו, חלק מהבדיחות לא יעבדו, ואולי חזיר יעבור דרך קיר. בדיוק בשביל זה צריך אתכם: 50 בודקים, בערך 30 עד 60 דקות משחק לכל אחד, ב-Windows, במק, באייפון, באייפד או באנדרואיד."],
   want_h: ["What we want from you", "מה אנחנו רוצים מכם"],
   want_intro: ["Play it, then tell us the truth. In particular:", "שחקו, ואז תגידו לנו את האמת. במיוחד:"],
   want_1: ["Where you got stuck.", "איפה נתקעתם."],
@@ -215,11 +234,11 @@ const TEXT = {
   want_4: ["Bugs and text mistakes.", "באגים וטעויות בטקסט."],
   want_5: ["Whether you wanted to keep playing. (\"No\" is a useful answer.)", "האם רציתם להמשיך לשחק. (גם \"לא\" היא תשובה מועילה.)"],
   form_h: ["Sign up", "הרשמה"],
-  form_intro: ["We pick testers from the sign-ups to get a good mix of people, so signing up does not guarantee a spot. If you are chosen, you get a TestFlight invite (iPhone and iPad) or a download link (Windows), and a short feedback form.",
-               "אנחנו בוחרים בודקים מתוך הנרשמים כדי לקבל תמהיל טוב של אנשים, כך שהרשמה לא מבטיחה מקום. מי שייבחר יקבל הזמנת TestFlight (אייפון ואייפד) או קישור להורדה (Windows), וטופס משוב קצר."],
+  form_intro: ["We pick testers from the sign-ups to get a good mix of people, so signing up does not guarantee a spot. If you are chosen, you get a TestFlight invite (iPhone, iPad and Mac), a Google Play test invite (Android) or a download link (Windows), and a short feedback form.",
+               "אנחנו בוחרים בודקים מתוך הנרשמים כדי לקבל תמהיל טוב של אנשים, כך שהרשמה לא מבטיחה מקום. מי שייבחר יקבל הזמנת TestFlight (אייפון, אייפד ומק), הזמנת בדיקה ב-Google Play (אנדרואיד) או קישור להורדה (Windows), וטופס משוב קצר."],
   name: ["Name", "שם"],
   email: ["Email", "אימייל"],
-  email_hint: ["For iPhone or iPad, use your Apple ID email: TestFlight invites go there.", "לאייפון או אייפד, כתבו את האימייל של ה-Apple ID: לשם נשלחת ההזמנה ל-TestFlight."],
+  email_hint: ["For iPhone, iPad or Mac, use your Apple ID email; for Android, your Google account email. The invite goes there.", "לאייפון, אייפד או מק, כתבו את האימייל של ה-Apple ID; לאנדרואיד, את האימייל של חשבון Google. לשם נשלחת ההזמנה."],
   age: ["Age range", "טווח גילים"],
   choose: ["Choose…", "בחרו…"],
   guardian: ["I am 13 to 17, and a parent or guardian agrees that I sign up and take part.", "אני בן/בת 13 עד 17, והורה או אפוטרופוס מסכים שאירשם ואשתתף."],
@@ -227,7 +246,7 @@ const TEXT = {
   langs: ["Languages you'd play in (choose all that fit)", "באילו שפות תשחקו (אפשר יותר מאחת)"],
   yiddish: ["Yiddish (the joke one)", "יידיש (הבדיחה)"],
   platforms: ["What you'd play on (choose all that fit)", "על מה תשחקו (אפשר יותר מאחד)"],
-  input: ["On Windows, you'd play with", "ב-Windows תשחקו עם"],
+  input: ["On a computer, you'd play with", "במחשב תשחקו עם"],
   in_controller: ["A controller", "שלט"],
   in_keyboard: ["The keyboard", "מקלדת"],
   in_both: ["Both", "שניהם"],
@@ -256,7 +275,7 @@ const TEXT = {
   e_fix: ["Please check the marked fields.", "נא לבדוק את השדות המסומנים."],
   e_server: ["That didn't go through. Please try again in a minute.", "זה לא עבר. נסו שוב בעוד דקה."],
   thanks_h: ["Thank you! You're on the list.", "תודה! אתם ברשימה."],
-  thanks_1: ["We'll email the testers we choose, with a TestFlight invite or a download link and a feedback form.", "נשלח אימייל לבודקים שנבחר, עם הזמנת TestFlight או קישור להורדה, וטופס משוב."],
+  thanks_1: ["We'll email the testers we choose, with an invite or a download link and a feedback form.", "נשלח אימייל לבודקים שנבחר, עם הזמנה או קישור להורדה, וטופס משוב."],
   thanks_2: ["There are 50 spots, so not everyone will get one. If you don't hear from us, it isn't you, it's the arithmetic.", "יש 50 מקומות, כך שלא כולם יקבלו. אם לא שמעתם מאיתנו, זה לא אתם, זה החשבון."],
   faq_h: ["Questions", "שאלות"],
   q1: ["Is it free to test?", "הבדיקה בחינם?"],
@@ -264,7 +283,7 @@ const TEXT = {
   q2: ["Do I need to know about kashrut?", "צריך לדעת משהו על כשרות?"],
   a2: ["No. The game teaches the rules as you play, and we especially want testers who start from zero.", "לא. המשחק מלמד את הכללים תוך כדי משחק, ואנחנו רוצים במיוחד בודקים שמתחילים מאפס."],
   q3: ["What can I play on?", "על מה אפשר לשחק?"],
-  a3: ["Windows, and iPhone or iPad (through Apple's TestFlight app). More may come later.", "Windows, ואייפון או אייפד (דרך אפליקציית TestFlight של אפל). אולי יתווספו עוד בהמשך."],
+  a3: ["Windows, Mac, iPhone, iPad and Android. iPhone, iPad and Mac go through Apple's TestFlight app, Android through Google Play.", "Windows, מק, אייפון, אייפד ואנדרואיד. אייפון, אייפד ומק דרך אפליקציית TestFlight של אפל, אנדרואיד דרך Google Play."],
   q4: ["When will I hear back?", "מתי אשמע מכם?"],
   a4: ["We email the people we choose once the testing group is put together. We can't promise a date, and we can't promise everyone a spot.", "נשלח אימייל למי שנבחר כשקבוצת הבודקים תורכב. אי אפשר להבטיח תאריך, ואי אפשר להבטיח מקום לכולם."],
   priv_h: ["Your details", "הפרטים שלכם"],
@@ -285,6 +304,7 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.documentElement.dir = l === "he" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll("[data-alt]").forEach((el) => (el.alt = t(el.dataset.alt)));
   document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   document.title = l === "he" ? "Kosher-Man: מחפשים בודקי בטא" : "Kosher-Man: beta testers wanted";
   document.querySelectorAll(".err").forEach((e) => e.remove());
@@ -292,10 +312,11 @@ function setLang(l) {
 }
 document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
+const onComputer = () => checked("platforms").some((p) => p === "windows" || p === "mac");
 const checked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 function conditional() {
   $("guardian-box").hidden = $("age").value !== "13-17";
-  $("input-box").hidden = !checked("platforms").includes("windows");
+  $("input-box").hidden = !onComputer();
 }
 form.addEventListener("change", conditional);
 
@@ -328,7 +349,7 @@ form.addEventListener("submit", async (ev) => {
 
   const one = (n) => checked(n)[0] || "";
   const body = { name: name.value, email: email.value, age: age.value, guardian: $("guardian").checked, country: $("country").value,
-    langs: checked("langs"), platforms: checked("platforms"), input: checked("platforms").includes("windows") ? one("input") : "",
+    langs: checked("langs"), platforms: checked("platforms"), input: onComputer() ? one("input") : "",
     kashrut: one("kashrut"), jewish: one("jewish"), arcade: one("arcade"), note: $("note").value, consent: true,
     website: form.website.value, took: Math.round((Date.now() - opened) / 1000), page_lang: lang };
   const btn = form.querySelector("button.send");
