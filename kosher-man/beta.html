@@ -29,8 +29,11 @@
   .langs button { background: transparent; color: var(--cream); border: 2px solid #5b6a8c; border-radius: 999px; padding: 6px 16px;
     font: inherit; font-size: 15px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
-  .beta-tag { display: inline-block; margin-top: 14px; background: var(--gold); color: var(--navy); font-weight: 700; padding: 4px 14px;
-    border-radius: 6px; }
+  .cta { display: inline-block; margin-top: 16px; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 20px;
+    padding: 12px 30px; border-radius: 12px; border-bottom: 4px solid #c99a1d; text-decoration: none; }
+  .facts { margin-top: 10px !important; font-size: 15px; color: #c9bfa8 !important; }
+  #more-box { margin-top: 18px; padding-top: 6px; border-top: 1px solid #b9d8b4; }
+  #more-box h3 { margin: 10px 0 4px; color: var(--navy); font-size: 20px; }
   main { max-width: 760px; margin: 0 auto; padding: 8px 18px 60px; }
   section { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
   h2 { margin: 0 0 10px; font-size: 24px; color: var(--navy); }
@@ -80,38 +83,10 @@
   </div>
   <h1><img class="banner" src="https://hexsysstudio.com/img/km_title_2026.jpg" width="1280" height="640" alt="Kosher-Man"></h1>
   <p data-t="tagline"></p>
-  <span class="beta-tag" data-t="beta_tag"></span>
+  <a class="cta" href="#form-box" data-t="cta"></a>
+  <p class="facts" data-t="facts"></p>
 </header>
 <main>
-  <section aria-labelledby="h-about">
-    <h2 id="h-about" data-t="about_h"></h2>
-    <p data-t="about_1"></p>
-    <p data-t="about_2"></p>
-    <p data-t="about_3"></p>
-    <div class="shots">
-      <img src="https://hexsysstudio.com/img/km_jer.jpg" width="1280" height="720" loading="lazy" data-alt="shot_1">
-      <img src="https://hexsysstudio.com/img/km_tlv.jpg" width="1280" height="720" loading="lazy" data-alt="shot_2">
-      <img src="https://hexsysstudio.com/img/km_slap.jpg" width="1280" height="720" loading="lazy" data-alt="shot_3">
-      <img src="https://hexsysstudio.com/img/km_masada.jpg" width="1280" height="720" loading="lazy" data-alt="shot_5">
-      <img src="https://hexsysstudio.com/img/km_negev3.jpg" width="1280" height="720" loading="lazy" data-alt="shot_6">
-      <img src="https://hexsysstudio.com/img/km_story.jpg" width="1280" height="720" loading="lazy" data-alt="shot_4">
-    </div>
-  </section>
-
-  <section aria-labelledby="h-want">
-    <h2 id="h-want" data-t="want_h"></h2>
-    <p data-t="want_intro"></p>
-    <ul>
-      <li data-t="want_1"></li><li data-t="want_2"></li><li data-t="want_3"></li><li data-t="want_4"></li><li data-t="want_5"></li>
-    </ul>
-  </section>
-
-  <section id="thanks" class="thanks" hidden tabindex="-1" aria-live="polite">
-    <h2 data-t="thanks_h"></h2>
-    <p data-t="thanks_1"></p>
-    <p data-t="thanks_2"></p>
-  </section>
-
   <section id="form-box" aria-labelledby="h-form">
     <h2 id="h-form" data-t="form_h"></h2>
     <p data-t="form_intro"></p>
@@ -124,6 +99,15 @@
       <div class="field"><label for="email"><span data-t="email"></span> <span class="hint" data-t="email_hint"></span></label>
         <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required dir="ltr"></div>
 
+      <fieldset id="fs-platforms"><legend data-t="platforms"></legend>
+        <div class="choices">
+          <label><input type="checkbox" name="platforms" value="iphone"><span>iPhone</span></label>
+          <label><input type="checkbox" name="platforms" value="android"><span>Android</span></label>
+          <label><input type="checkbox" name="platforms" value="ipad"><span>iPad</span></label>
+          <label><input type="checkbox" name="platforms" value="windows"><span>Windows</span></label>
+          <label><input type="checkbox" name="platforms" value="mac"><span>Mac</span></label>
+        </div></fieldset>
+
       <div class="field"><label for="age" data-t="age"></label>
         <select id="age" name="age" required>
           <option value="" data-t="choose"></option>
@@ -133,6 +117,22 @@
       <div class="field" id="guardian-box" hidden>
         <label class="check"><input type="checkbox" id="guardian" name="guardian"><span data-t="guardian"></span></label></div>
 
+      <div class="field" id="consent-box">
+        <label class="check"><input type="checkbox" id="consent" name="consent" required><span data-t="consent"></span></label></div>
+
+      <button class="send" type="submit" data-t="send"></button>
+      <div class="status" id="status" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="thanks" class="thanks" hidden tabindex="-1" aria-live="polite">
+    <h2 data-t="thanks_h"></h2>
+    <p data-t="thanks_1"></p>
+    <p data-t="thanks_2"></p>
+    <p id="thanks_more" hidden><strong data-t="more_done"></strong></p>
+    <form id="more-box" novalidate>
+      <h3 data-t="more_h"></h3>
+      <p data-t="more_intro"></p>
       <div class="field"><label for="country" data-t="country"></label>
         <input id="country" name="country" type="text" autocomplete="country-name" maxlength="60"></div>
 
@@ -141,15 +141,6 @@
           <label><input type="checkbox" name="langs" value="en"><span>English</span></label>
           <label><input type="checkbox" name="langs" value="he"><span>עברית</span></label>
           <label><input type="checkbox" name="langs" value="yi"><span data-t="yiddish"></span></label>
-        </div></fieldset>
-
-      <fieldset id="fs-platforms"><legend data-t="platforms"></legend>
-        <div class="choices">
-          <label><input type="checkbox" name="platforms" value="windows"><span>Windows</span></label>
-          <label><input type="checkbox" name="platforms" value="iphone"><span>iPhone</span></label>
-          <label><input type="checkbox" name="platforms" value="ipad"><span>iPad</span></label>
-          <label><input type="checkbox" name="platforms" value="android"><span>Android</span></label>
-          <label><input type="checkbox" name="platforms" value="mac"><span>Mac</span></label>
         </div></fieldset>
 
       <fieldset id="input-box" hidden><legend data-t="input"></legend>
@@ -176,12 +167,32 @@
       <div class="field"><label for="note"><span data-t="note"></span> <span class="opt" data-t="optional"></span></label>
         <textarea id="note" name="note" maxlength="1000"></textarea></div>
 
-      <div class="field" id="consent-box">
-        <label class="check"><input type="checkbox" id="consent" name="consent" required><span data-t="consent"></span></label></div>
-
-      <button class="send" type="submit" data-t="send"></button>
-      <div class="status" id="status" role="alert"></div>
+      <button class="send" type="submit" data-t="more_send"></button>
+      <div class="status" id="more-status" role="alert"></div>
     </form>
+  </section>
+
+  <section aria-labelledby="h-about">
+    <h2 id="h-about" data-t="about_h"></h2>
+    <p data-t="about_1"></p>
+    <p data-t="about_2"></p>
+    <p data-t="about_3"></p>
+    <div class="shots">
+      <img src="https://hexsysstudio.com/img/km_jer.jpg" width="1280" height="720" loading="lazy" data-alt="shot_1">
+      <img src="https://hexsysstudio.com/img/km_tlv.jpg" width="1280" height="720" loading="lazy" data-alt="shot_2">
+      <img src="https://hexsysstudio.com/img/km_slap.jpg" width="1280" height="720" loading="lazy" data-alt="shot_3">
+      <img src="https://hexsysstudio.com/img/km_masada.jpg" width="1280" height="720" loading="lazy" data-alt="shot_5">
+      <img src="https://hexsysstudio.com/img/km_negev3.jpg" width="1280" height="720" loading="lazy" data-alt="shot_6">
+      <img src="https://hexsysstudio.com/img/km_story.jpg" width="1280" height="720" loading="lazy" data-alt="shot_4">
+    </div>
+  </section>
+
+  <section aria-labelledby="h-want">
+    <h2 id="h-want" data-t="want_h"></h2>
+    <p data-t="want_intro"></p>
+    <ul>
+      <li data-t="want_1"></li><li data-t="want_2"></li><li data-t="want_3"></li><li data-t="want_4"></li><li data-t="want_5"></li>
+    </ul>
   </section>
 
   <section aria-labelledby="h-faq">
@@ -209,7 +220,8 @@ const CONTACT = "info@hexsys-solutions.com";                  // e.g. an address
 const TEXT = {
   tagline: ["A satirical maze-chase comedy set in Israel, where the rules of kashrut are the rules of the game.",
             "קומדיית מבוכים סאטירית בישראל, שבה כללי הכשרות הם כללי המשחק."],
-  beta_tag: ["Beta testers wanted", "מחפשים בודקי בטא"],
+  cta: ["Play it first: sign me up", "לשחק ראשונים: תרשמו אותי"],
+  facts: ["Free beta · 50 spots · iPhone, Android, iPad, Windows and Mac", "בטא בחינם · 50 מקומות · אייפון, אנדרואיד, אייפד, Windows ומק"],
   about_h: ["What is this?", "מה זה?"],
   about_1: ["Mr. Chomp wants to marry Rivka. Her father, the Rabbi, has one condition: prove you can keep kosher. So he sends him across the whole country: Jerusalem, Tel Aviv, the Dead Sea, Masada, Tzfat, the Galilee, Netanya, Mount Hermon, Eilat, Haifa, the Negev and Bnei Brak.",
             "מר ביס רוצה להתחתן עם רבקה. לאבא שלה, הרב, יש תנאי אחד: תוכיח שאתה יודע לשמור כשרות. אז הוא שולח אותו לכל הארץ: ירושלים, תל אביב, ים המלח, מצדה, צפת, הכינרת, נתניה, החרמון, אילת, חיפה, הנגב ובני ברק."],
@@ -230,19 +242,19 @@ const TEXT = {
   want_3: ["Anything that felt unfair.", "כל דבר שהרגיש לא הוגן."],
   want_4: ["Bugs and text mistakes.", "באגים וטעויות בטקסט."],
   want_5: ["Whether you wanted to keep playing. (\"No\" is a useful answer.)", "האם רציתם להמשיך לשחק. (גם \"לא\" היא תשובה מועילה.)"],
-  form_h: ["Sign up", "הרשמה"],
-  form_intro: ["We pick testers from the sign-ups to get a good mix of people, so signing up does not guarantee a spot. If you are chosen, you get a TestFlight invite (iPhone, iPad and Mac), a Google Play test invite (Android) or a download link (Windows), and a short feedback form.",
-               "אנחנו בוחרים בודקים מתוך הנרשמים כדי לקבל תמהיל טוב של אנשים, כך שהרשמה לא מבטיחה מקום. מי שייבחר יקבל הזמנת TestFlight (אייפון, אייפד ומק), הזמנת בדיקה ב-Google Play (אנדרואיד) או קישור להורדה (Windows), וטופס משוב קצר."],
+  form_h: ["Sign up for the beta", "הרשמה לבטא"],
+  form_intro: ["Free. Takes 20 seconds. Testers get the game before anyone else and play it for 30 to 60 minutes.",
+               "בחינם. לוקח 20 שניות. הבודקים מקבלים את המשחק לפני כולם ומשחקים בו 30 עד 60 דקות."],
   name: ["Name", "שם"],
   email: ["Email", "אימייל"],
-  email_hint: ["For iPhone, iPad or Mac, use your Apple ID email; for Android, your Google account email. The invite goes there.", "לאייפון, אייפד או מק, כתבו את האימייל של ה-Apple ID; לאנדרואיד, את האימייל של חשבון Google. לשם נשלחת ההזמנה."],
+  email_hint: ["Best: your Apple ID email (iPhone, iPad, Mac) or Google account email (Android). The invite goes there.", "הכי טוב: האימייל של ה-Apple ID (אייפון, אייפד, מק) או של חשבון Google (אנדרואיד). לשם נשלחת ההזמנה."],
   age: ["Age range", "טווח גילים"],
   choose: ["Choose…", "בחרו…"],
   guardian: ["I am 13 to 17, and a parent or guardian agrees that I sign up and take part.", "אני בן/בת 13 עד 17, והורה או אפוטרופוס מסכים שאירשם ואשתתף."],
   country: ["Country", "מדינה"],
   langs: ["Languages you'd play in (choose all that fit)", "באילו שפות תשחקו (אפשר יותר מאחת)"],
   yiddish: ["Yiddish (the joke one)", "יידיש (הבדיחה)"],
-  platforms: ["What you'd play on (choose all that fit)", "על מה תשחקו (אפשר יותר מאחד)"],
+  platforms: ["What would you play on? (choose all that fit)", "על מה תשחקו? (אפשר יותר מאחד)"],
   input: ["On a computer, you'd play with", "במחשב תשחקו עם"],
   in_controller: ["A controller", "שלט"],
   in_keyboard: ["The keyboard", "מקלדת"],
@@ -258,7 +270,7 @@ const TEXT = {
   somewhat: ["Somewhat", "בערך"],
   arcade: ["Do you like classic arcade maze games?", "אתם אוהבים משחקי מבוכים קלאסיים?"],
   note: ["Anything else we should know", "עוד משהו שכדאי שנדע"],
-  consent: ["I agree to be contacted by email about the Kosher-Man beta, and I understand it is unfinished.", "אני מסכים/ה שיפנו אליי באימייל בעניין הבטא של Kosher-Man, ומבין/ה שהיא לא גמורה."],
+  consent: ["You can email me about the Kosher-Man beta.", "אפשר לשלוח לי אימייל בעניין הבטא של Kosher-Man."],
   send: ["Sign me up", "תרשמו אותי"],
   sending: ["Sending…", "שולח…"],
   e_name: ["Please tell us your name.", "נא לכתוב שם."],
@@ -270,7 +282,11 @@ const TEXT = {
   e_consent: ["We need your agreement to contact you.", "אנחנו צריכים את הסכמתכם כדי לפנות אליכם."],
   e_fix: ["Please check the marked fields.", "נא לבדוק את השדות המסומנים."],
   e_server: ["That didn't go through. Please try again in a minute.", "זה לא עבר. נסו שוב בעוד דקה."],
-  thanks_h: ["Thank you! You're on the list.", "תודה! אתם ברשימה."],
+  thanks_h: ["You're on the list. Thank you!", "אתם ברשימה. תודה!"],
+  more_h: ["Help us choose (optional)", "עזרו לנו לבחור (לא חובה)"],
+  more_intro: ["A few quick questions help us get a good mix of testers.", "כמה שאלות קצרות עוזרות לנו לבחור תמהיל טוב של בודקים."],
+  more_send: ["Send my answers", "שליחת התשובות"],
+  more_done: ["Got it, thanks!", "קיבלנו, תודה!"],
   thanks_1: ["We'll email the testers we choose, with an invite or a download link and a feedback form.", "נשלח אימייל לבודקים שנבחר, עם הזמנה או קישור להורדה, וטופס משוב."],
   thanks_2: ["There are 50 spots, so not everyone will get one. If you don't hear from us, it isn't you, it's the arithmetic.", "יש 50 מקומות, כך שלא כולם יקבלו. אם לא שמעתם מאיתנו, זה לא אתם, זה החשבון."],
   faq_h: ["Questions", "שאלות"],
@@ -305,11 +321,12 @@ function setLang(l) {
   document.title = l === "he" ? "Kosher-Man: מחפשים בודקי בטא" : "Kosher-Man: beta testers wanted";
   document.querySelectorAll(".err").forEach((e) => e.remove());
   $("status").textContent = "";
+  $("more-status").textContent = "";
 }
 document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
+const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 const onComputer = () => checked("platforms").some((p) => p === "windows" || p === "mac");
-const checked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 function conditional() {
   $("guardian-box").hidden = $("age").value !== "13-17";
   $("input-box").hidden = !onComputer();
@@ -326,6 +343,11 @@ function fail(box, input, key) {
   return input || box.querySelector("input");
 }
 
+// Step 1 is the sign-up (name, email, devices, age, agreement). Step 2, after "thank you", is optional: it sends the same
+// sign-up again with the extra answers, and the server keeps one row per email, so it simply fills that row in.
+let base = null;
+const send = (body) => fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   document.querySelectorAll(".err").forEach((e) => e.remove());
@@ -336,31 +358,52 @@ form.addEventListener("submit", async (ev) => {
   const name = $("name"), email = $("email"), age = $("age");
   if (!name.value.trim()) bad.push(fail(name.parentElement, name, "e_name"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push(fail(email.parentElement, email, "e_email"));
+  if (!checked("platforms").length) bad.push(fail($("fs-platforms"), null, "e_platforms"));
   if (!age.value) bad.push(fail(age.parentElement, age, "e_age"));
   if (age.value === "13-17" && !$("guardian").checked) bad.push(fail($("guardian-box"), $("guardian"), "e_guardian"));
-  if (!checked("langs").length) bad.push(fail($("fs-langs"), null, "e_langs"));
-  if (!checked("platforms").length) bad.push(fail($("fs-platforms"), null, "e_platforms"));
   if (!$("consent").checked) bad.push(fail($("consent-box"), $("consent"), "e_consent"));
   if (bad.length) { status.textContent = t("e_fix"); status.className = "status bad"; bad[0].focus(); return; }
 
-  const one = (n) => checked(n)[0] || "";
-  const body = { name: name.value, email: email.value, age: age.value, guardian: $("guardian").checked, country: $("country").value,
-    langs: checked("langs"), platforms: checked("platforms"), input: onComputer() ? one("input") : "",
-    kashrut: one("kashrut"), arcade: one("arcade"), note: $("note").value, consent: true,
+  base = { name: name.value, email: email.value, age: age.value, guardian: $("guardian").checked, country: "",
+    langs: [lang], platforms: checked("platforms"), input: "", kashrut: "", arcade: "", note: "", consent: true,
     website: form.website.value, took: Math.round((Date.now() - opened) / 1000), page_lang: lang };
   const btn = form.querySelector("button.send");
   btn.disabled = true; btn.textContent = t("sending");
   try {
-    const r = await fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r = await send(base);
     if (!r.ok) throw new Error(String(r.status));
     $("form-box").hidden = true;
     $("thanks").hidden = false;
+    document.querySelectorAll(`#fs-langs input[value="${lang}"]`).forEach((i) => (i.checked = true));
+    conditional();
     $("thanks").focus();
     $("thanks").scrollIntoView({ block: "start" });
   } catch {
     status.textContent = t("e_server"); status.className = "status bad";
   } finally {
     btn.disabled = false; btn.textContent = t("send");
+  }
+});
+
+$("more-box").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (!base) return;
+  const status = $("more-status");
+  const one = (n) => checked(n)[0] || "";
+  const body = { ...base, country: $("country").value, langs: checked("langs").length ? checked("langs") : base.langs,
+    input: onComputer() ? one("input") : "", kashrut: one("kashrut"), arcade: one("arcade"), note: $("note").value,
+    took: Math.round((Date.now() - opened) / 1000) };
+  const btn = $("more-box").querySelector("button.send");
+  btn.disabled = true; btn.textContent = t("sending");
+  try {
+    const r = await send(body);
+    if (!r.ok) throw new Error(String(r.status));
+    $("more-box").hidden = true;
+    $("thanks_more").hidden = false;
+  } catch {
+    status.textContent = t("e_server"); status.className = "status bad";
+  } finally {
+    btn.disabled = false; btn.textContent = t("more_send");
   }
 });
 
