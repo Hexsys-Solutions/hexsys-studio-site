@@ -7,7 +7,7 @@
   function send(kind, page) {
     try {
       fetch(TO, { method: "POST", mode: "no-cors", keepalive: true,
-        body: JSON.stringify({ k: kind, p: page || location.pathname, r: document.referrer, l: navigator.language || "" }) });
+        body: JSON.stringify({ k: kind, p: page || location.pathname, r: document.referrer, l: navigator.language || "", m: navigator.maxTouchPoints > 1 ? 1 : 0 }) });
     } catch (e) {}
   }
   send("view");
