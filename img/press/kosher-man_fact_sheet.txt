@@ -17,8 +17,8 @@ Mr. Chomp loves Rivka. Her father, Rabbi Goldberg, will give his blessing on one
 THE TWELVE PLACES
 Jerusalem · Tel Aviv · the Dead Sea · Masada · Tzfat · the Sea of Galilee · Mount Hermon · Netanya · Eilat · Haifa · the Negev · Bnei Brak
 
-HOW IT WAS MADE
-Kosher-Man was made by one person. Elad Zucker designed and directed the game and built it with the open-source Godot engine. The pictures were made with AI image tools under his art direction, the music with Suno and the voices and sound effects with ElevenLabs; the code was written with the help of AI assistants. He is glad to talk about how that worked, and what it does and doesn't replace.
+THE STORY BEHIND IT
+Kosher-Man is a game Elad Zucker has had in mind since he was a kid. In 2026 he finally made it, on his own, as Hexsys Studio.
 
 Trailer (mp4): https://hexsysstudio.com/img/km_trailer.mp4
 Press page: https://hexsysstudio.com/kosher-man/press.html
