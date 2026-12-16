@@ -85,3 +85,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   nav a { margin-left: 12px; }
   .brand small { display: none; }
 }
+
+/* press kit */
+.press h2 { font-size: 1.5rem; margin: 40px 0 10px; }
+.press ul { padding-left: 20px; }
+.press li { margin-bottom: 8px; }
+.press .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; }
+.press .links .btn { margin-top: 0; }
+.btn.ghost { background: none; color: var(--text); border: 2px solid var(--violet); padding: 10px 20px; }
+table.facts { width: 100%; border-collapse: collapse; }
+table.facts th, table.facts td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+table.facts th { width: 150px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.shots.art { align-items: center; }
+@media (max-width: 560px) { table.facts th { width: auto; white-space: normal; } }

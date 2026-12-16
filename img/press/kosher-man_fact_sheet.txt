@@ -1,0 +1,25 @@
+﻿KOSHER-MAN: FACT SHEET
+
+Game: Kosher-Man
+Developer: Hexsys Studio (Hexsys Solutions LTD), Netanya, Israel. One developer: Elad Zucker.
+Released: December 2026
+Platforms: iPhone, iPad and Mac (App Store (https://apps.apple.com/app/id962637280)), Android (Google Play (https://play.google.com/store/apps/details?id=com.hexsys.kosherman)). Steam is planned for early 2027.
+Price: Free to download. The first cities are free; one purchase of USD 5.99 unlocks the whole journey. The Mac version is free. No ads, no subscriptions, no accounts.
+Languages: English, Hebrew, Yiddish
+Size: 12 places in Israel, 54 levels
+Age rating: 9+ on the App Store (infrequent cartoon violence)
+Website: hexsysstudio.com/kosher-man
+Press contact: info@hexsys-solutions.com
+
+THE GAME IN ONE PARAGRAPH
+Mr. Chomp loves Rivka. Her father, Rabbi Goldberg, will give his blessing on one condition: a journey across the Holy Land, keeping kosher all the way. Kosher-Man is a maze-chase arcade game with a rule the genre never had: you can't just eat everything. Red plates are meat, blue plates are dairy, and after one you have to wait before the other. A pig, a shrimp, an octopus and their friends are after you; grab the tefillin and, for a few seconds, you chase them. The journey runs from the Old City of Jerusalem to Bubbe's Shabbat table in Bnei Brak.
+
+THE TWELVE PLACES
+Jerusalem · Tel Aviv · the Dead Sea · Masada · Tzfat · the Sea of Galilee · Mount Hermon · Netanya · Eilat · Haifa · the Negev · Bnei Brak
+
+HOW IT WAS MADE
+Kosher-Man was made by one person. Elad Zucker designed and directed the game and built it with the open-source Godot engine. The pictures were made with AI image tools under his art direction, the music with Suno and the voices and sound effects with ElevenLabs; the code was written with the help of AI assistants. He is glad to talk about how that worked, and what it does and doesn't replace.
+
+Trailer (mp4): https://hexsysstudio.com/img/km_trailer.mp4
+Press page: https://hexsysstudio.com/kosher-man/press.html
+Screenshots, icon and key art in this folder are free to use in coverage of the game.
